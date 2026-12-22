@@ -1,0 +1,10 @@
+name: check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collector.py check
+        env:
+          DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
