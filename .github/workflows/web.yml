@@ -1,0 +1,22 @@
+name: web
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 5 * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 web.py
+        env:
+          DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - uses: actions/deploy-pages@v4
